@@ -38,7 +38,9 @@ public class Hello {
 	public String sayHello() {
 		return "Hello " + name;
 	}
-
+	
+	// 이건 spring-beans.xml의 StringPrinter이다.
+	// StringPrinter.java.의 public void print(String message) { this.buffer.append(message); }
 	public void print() {
 		this.printer.print(sayHello());
 	}

@@ -5,5 +5,38 @@
 	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
 		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 
+	<context:property-placeholder location="classpath:values.properties"/>
+	
+	<!-- StringPrinter 클래스를 Spring Bean으로 설정 -->
+	<bean id="strPrinter" class="myspring.di.xml.StringPrinter" />	
 
+	<!--ConsolePrinter 클래스를 SpringBean으로 설정 -->
+	<bean id="conPrinter" class="myspring.di.xml.ConsolePrinter" />
+	
+	<!-- Hello 클래스를 빈으로 설정해라 -->
+	<!--Hello 클래스를 SpringBean으로 설정  Setter Injection 방식 -->
+	<bean id="hello" class="myspring.di.xml.Hello" scope="singleton">
+		<!-- setName("스프링") -->
+		<!-- setName을 찾고, 거기에 스프링 값을 System.out.println("setName() 메서드 호출됨 " + name); 여기 중에 println 옆 setName에 넣어라 -->
+		<property name="name" value="${app.xmlsetter.name}" />
+		<!-- setPrinter(new StringPrinter()) -->
+		<!-- ref="strPrinter" 여기에 public void setPrinter(Printer printer) 를 나타낸다. -->
+		<property name="printer" ref="strPrinter" />
+	</bean>
+	
+	<!--Hello 클래스를 SpringBean으로 설정  Constructor Injection 방식 -->
+	<bean id="helloCons" class="myspring.di.xml.Hello">
+		<!-- new Hello("생성자",new ConsolePrinter()) -->
+		<constructor-arg index="0" value="${app.xmlcons.name}" />
+		<constructor-arg index="1" ref="conPrinter" />
+		<property name="names">
+			<list>
+				<value>스프링프레임워크</value>
+				<value>스프링부트</value>
+				<value>스프링클라우드</value>
+				<value>스프링부트</value>
+			</list>
+		</property>
+	</bean>
+	
 </beans>
