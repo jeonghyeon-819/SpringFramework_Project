@@ -14,6 +14,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 // @ExtendWith(SpringExtension.class) 선언하면 컨테이너 객체를 생성해준다.
 @ExtendWith(SpringExtension.class)
+// @ContextConfiguration를 사용해서 XML 파일이 어떤 것인지 알려줘야 한다.
 @ContextConfiguration(locations = "classpath:spring-beans-annot.xml")
 public class AnnotatedHelloBeanTest {
 	@Autowired
